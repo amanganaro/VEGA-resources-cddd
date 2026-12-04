@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.2.0 - 2026-12-04
+- `descriptor/cddd.zip` (590 MB) replaced by `descriptor/cddd_1_1_0.zip` (98 MB): the runtime files of
+  `descriptors/cddd_1_1_0` of VEGA-python-models commit c49194d, under a top folder of the same name. The encoder runs
+  in NumPy, without TensorFlow, and needs only the `VEGA_global_V3` environment of the Python models.
+- Reproducibility: the filler molecules up to a multiple of 128 rows that `app-cddd.py` added are gone; the encoder
+  always multiplies blocks of 16 rows, padded with empty rows, so a molecule's descriptors do not depend on what is
+  computed with it.
+- Descriptor values differ from the TensorFlow ones by at most 3.2e-06; no predicted class changes.
+- Requires Core 1.4.0, which extracts the zip into its own versioned folder.
+
 ## 1.1.1 - 2026-11-22
 - `cddd/app-cddd.py` inside `cddd.zip` updated to the version of VEGA-python-models commit 3af8015: it reads the
   trained model from the `default_model` folder next to the script, where the zip extracts it, and falls back to the

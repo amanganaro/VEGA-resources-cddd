@@ -1,18 +1,47 @@
 # VegaResources-Cddd
 
-Maven artifact `InSilico:VegaResources-Cddd` holding only the serialized CDDD model
-(`src/main/resources/descriptor/cddd.zip`, ~590 MB, stored with Git LFS).
+Maven artifact `InSilico:VegaResources-Cddd` holding only the CDDD descriptor calculator, as a versioned zip:
+`src/main/resources/descriptor/cddd_1_1_0.zip` (~98 MB, stored with Git LFS).
 
-`insilico.core.python.CdddDescriptors` (VEGA Core) reads it from the classpath at `/descriptor/cddd.zip` and
-extracts it to the local CDDD folder the first time the descriptors are computed.
+The zip is the runtime content of `VEGA-python-models/descriptors/cddd_1_1_0`, under a top folder of the same
+name:
 
-The zip also carries `cddd/app-cddd.py`, the script that runs the encoder. Its source of truth is
-`VEGA-python-models/descriptors/cddd/app-cddd.py`: when that script changes, rebuild the zip replacing only that
-entry and release a new version here.
+| Entry | |
+| --- | --- |
+| `app-cddd.py` | Entry point: reads a CSV of SMILES, writes one descriptor file per molecule. |
+| `cddd_preprocessing.py`, `cddd_encoder.py` | Preprocessing and the NumPy encoder (no TensorFlow). |
+| `encoder_model/cddd_encoder.npz` | Trained encoder weights and token vocabulary. |
+| `VEGA_global_V2.yml`, `VEGA_global_V3.yml` | Environment files; the descriptors run under `VEGA_global_V3`. |
+| `LICENSE` | MIT license of the original CDDD implementation the scripts derive from. |
 
-It used to live inside the Core; it was moved here so that the Core jar stays small and is not re-deployed and
-re-downloaded with 590 MB at every release. Only the model modules that use CDDD descriptors declare it (with
-the default compile scope, not `optional`, so that it reaches `VegaModels-All` and the GUI transitively):
+The documentation, the verification report and the development tools of that folder are not packed.
+
+`insilico.core.python.CdddDescriptors` (VEGA Core) knows which CDDD version it expects (the folder name,
+`cddd_1_1_0`), reads `/descriptor/cddd_1_1_0.zip` from the classpath and extracts it to
+`<VEGA root>/descriptors/cddd_1_1_0` the first time the descriptors are computed. As for the Python models, the
+version in the folder name is what tells an installation that it has to extract a new release: an older CDDD folder
+is never reused, and the Core removes it.
+
+## Reproducibility
+
+The same molecule always gets the same descriptors, whatever else is computed with it: the encoder multiplies
+matrices of a fixed number of rows (16), padded with empty rows, so the math library always sees the same shape.
+This replaces the filler molecules up to a multiple of 128 rows that `app-cddd.py` added up to 1.1.1. The guarantee
+holds within one installation; the README of VEGA-python-models explains what depends on the installed BLAS and why
+`tools/check_encoder_determinism.py` has to pass on every machine VEGA is deployed to.
+
+## Updating
+
+The source of truth is the `descriptors/cddd_<version>` folder of VEGA-python-models. When it changes:
+
+1. the CDDD version there changes too, and so does the folder name;
+2. rebuild the whole zip from that folder, named after it, with a tool that writes sizes in the local headers
+   (Python `zipfile`, or `java.util.zip`; never update a zip in place with .NET or Explorer), remove the old zip and
+   check every entry with `java.util.zip.ZipInputStream`;
+3. release a new version here, and a Core release that expects the new folder name.
+
+Only the model modules that use CDDD descriptors declare this artifact (with the default compile scope, not
+`optional`, so that it reaches `VegaModels-All` and the GUI transitively):
 
 - `VegaModels-ApicalCardioTox`, `VegaModels-CardioToxMultitask`, `VegaModels-DiliBayer`,
   `VegaModels-MitochondrialDysfunction` (VEGA-models-human)
@@ -22,7 +51,7 @@ the default compile scope, not `optional`, so that it reaches `VegaModels-All` a
 <dependency>
     <groupId>InSilico</groupId>
     <artifactId>VegaResources-Cddd</artifactId>
-    <version>1.1.1</version>
+    <version>1.2.0</version>
 </dependency>
 ```
 

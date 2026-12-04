@@ -6,14 +6,15 @@
 
     <groupId>InSilico</groupId>
     <artifactId>VegaResources-Cddd</artifactId>
-    <version>1.1.1</version>
+    <version>1.2.0</version>
     <packaging>jar</packaging>
 
     <name>VegaResources-Cddd</name>
     <description>
-        Serialized CDDD model (descriptor/cddd.zip), extracted at runtime by insilico.core.python.CdddDescriptors
-        to compute the CDDD descriptors. Resources only, no code: kept out of the Core so that the Core jar stays
-        light. Declare it only in the model modules that use CDDD descriptors.
+        CDDD descriptor calculator (descriptor/cddd_&lt;version&gt;.zip: Python scripts and trained encoder weights),
+        extracted at runtime by insilico.core.python.CdddDescriptors to compute the CDDD descriptors. Resources only,
+        no Java code: kept out of the Core so that the Core jar stays light. Declare it only in the model modules
+        that use CDDD descriptors.
     </description>
 
     <properties>
