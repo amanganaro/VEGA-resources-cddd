@@ -1,6 +1,12 @@
 # Changelog
 
 ## 1.2.0 - 2026-12-04
+
+Republished on 2026-12-05, with the same version and before anyone used it, to carry
+`VEGA_global_V4.yml` in place of `VEGA_global_V3.yml`: the Python environment was renamed when the
+dead `tensorflow==2.10.0` dependency was taken out of it. Every other entry of the zip is unchanged,
+byte for byte. **Requires Core 1.4.0 as republished on 2026-12-05**, which looks for
+`VEGA_global_V4`.
 - `descriptor/cddd.zip` (590 MB) replaced by `descriptor/cddd_1_1_0.zip` (98 MB): the runtime files of
   `descriptors/cddd_1_1_0` of VEGA-python-models commit 2cce522, under a top folder of the same name. The encoder runs
   in NumPy, without TensorFlow, and needs only the `VEGA_global_V3` environment of the Python models, whose file is
