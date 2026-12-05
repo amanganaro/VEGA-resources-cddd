@@ -11,7 +11,7 @@ name:
 | `app-cddd.py` | Entry point: reads a CSV of SMILES, writes one descriptor file per molecule. |
 | `cddd_preprocessing.py`, `cddd_encoder.py` | Preprocessing and the NumPy encoder (no TensorFlow). |
 | `encoder_model/cddd_encoder.npz` | Trained encoder weights and token vocabulary. |
-| `VEGA_global_V2.yml`, `VEGA_global_V3.yml` | Environment files; the descriptors run under `VEGA_global_V3`. |
+| `VEGA_global_V3.yml` | Environment file the descriptors run under. |
 | `LICENSE` | MIT license of the original CDDD implementation the scripts derive from. |
 
 The documentation, the verification report and the development tools of that folder are not packed.
